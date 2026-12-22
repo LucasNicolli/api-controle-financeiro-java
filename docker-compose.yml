@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: financeiro-db
+    environment:
+      POSTGRES_DB: financeiro
+      POSTGRES_USER: financeiro
+      POSTGRES_PASSWORD: financeiro
+    ports:
+      - "5432:5432"
+    volumes:
+      - financeiro-data:/var/lib/postgresql/data
+
+volumes:
+  financeiro-data:
